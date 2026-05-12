@@ -1,0 +1,9 @@
+asgiref==3.11.1
+Django==6.0.5
+djangorestframework==3.17.1
+sqlparse==0.5.5
+tzdata==2026.2
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+psycopg2-binary==2.9.9
+python-dotenv==1.0.0

@@ -1,0 +1,194 @@
+================================================================================
+                    QUICK START - GENERAR DATOS PARA PRUEBAS
+================================================================================
+
+PASO 1: Preparar la Base de Datos
+─────────────────────────────────────────────────────────────────────────────
+cd backend
+python manage.py migrate
+python manage.py runscript init_db
+
+Resultado esperado:
+  ✓ 3 usuarios creados (admin, vendedor, cajero)
+  ✓ 10 categorías creadas
+  ✓ 25 productos creados
+  ✓ 5 proveedores creados
+
+
+PASO 2: Previsualizar Datos (OPCIONAL)
+─────────────────────────────────────────────────────────────────────────────
+python manage.py shell < preview_data.py
+
+Resultado: Muestra ejemplos de qué datos se van a insertar SIN insertarlos
+
+
+PASO 3: Insertar Datos Específicos (RECOMENDADO)
+─────────────────────────────────────────────────────────────────────────────
+python manage.py shell < seed_detailed_data.py
+
+Resultado esperado:
+  ✓ 5 clientes específicos creados
+  ✓ 3 pedidos creados
+  ✓ 3 ventas creadas
+  ✓ 5 cupones creados
+  ✓ 3 mermas creadas
+  ✓ 2 compras creadas
+  ✓ 5 movimientos financieros creados
+
+
+PASO 4: Insertar Datos Masivos (OPCIONAL - para gráficos)
+─────────────────────────────────────────────────────────────────────────────
+python manage.py shell < seed_massive_data.py
+
+Resultado esperado:
+  ✓ 50 clientes adicionales creados
+  ✓ 100 pedidos creados
+  ✓ 150 ventas creadas
+  ✓ 120 cupones creados
+  ✓ 80 mermas creadas
+  ✓ 60 compras creadas
+  ✓ 200 movimientos financieros creados
+  
+  Total: 760 registros nuevos
+
+
+PASO 5: Verificar Datos Insertados
+─────────────────────────────────────────────────────────────────────────────
+python manage.py shell < verify_data.py
+
+Resultado: Muestra resumen completo de todos los datos en la BD
+
+
+================================================================================
+                              DATOS CREADOS
+================================================================================
+
+TABLA              | CANTIDAD | DESCRIPCIÓN
+─────────────────────────────────────────────────────────────────────────────
+Usuarios           | 3        | admin, vendedor, cajero
+Clientes           | 55       | 5 específicos + 50 adicionales
+Productos          | 25       | Flores y arreglos
+Categorías         | 10       | Tipos de flores
+Proveedores        | 5        | Proveedores de flores
+Pedidos            | 100      | Distribuidos en 6 meses
+Ventas             | 150      | Con detalles de productos
+Cupones            | 120      | 60% usados, 40% disponibles
+Mermas             | 80       | Con diferentes motivos
+Compras            | 60       | Con detalles de productos
+Movimientos Fin.   | 200      | 60% ingresos, 40% egresos
+─────────────────────────────────────────────────────────────────────────────
+TOTAL              | ~810     | Registros en la BD
+
+
+================================================================================
+                            VERIFICAR DATOS
+================================================================================
+
+En Django Admin:
+  http://localhost:8000/admin
+
+En la API:
+  http://localhost:8000/api/clientes/
+  http://localhost:8000/api/ventas/
+  http://localhost:8000/api/pedidos/
+  http://localhost:8000/api/cupones/
+  http://localhost:8000/api/movimientos-financieros/
+
+En el Shell:
+  python manage.py shell
+  >>> from apps.clientes.models import Cliente
+  >>> Cliente.objects.count()
+  55
+
+
+================================================================================
+                          CARACTERÍSTICAS
+================================================================================
+
+✓ Todos los datos están relacionados correctamente (FK/PK)
+✓ Las fechas están distribuidas en los últimos 6 meses
+✓ Los montos son realistas para una florería
+✓ Los estados son variados (pedidos entregados, pendientes, etc.)
+✓ Los cupones tienen 60% usados y 40% disponibles
+✓ Los movimientos financieros tienen 60% ingresos y 40% egresos
+
+
+================================================================================
+                          LIMPIAR DATOS
+================================================================================
+
+Si necesitas empezar de nuevo:
+
+Opción 1: Eliminar TODO
+  python manage.py flush
+
+Opción 2: Eliminar solo datos específicos
+  python manage.py shell
+  >>> from apps.clientes.models import Cliente
+  >>> Cliente.objects.all().delete()
+
+
+================================================================================
+                        TROUBLESHOOTING
+================================================================================
+
+Error: "Usuarios no encontrados"
+  → Ejecuta: python manage.py runscript init_db
+
+Error: "Productos o proveedores no encontrados"
+  → Ejecuta: python manage.py runscript init_db
+
+Error: "Tabla no existe"
+  → Ejecuta: python manage.py migrate
+
+Error: "Relación FK no existe"
+  → Verifica que init_db.py haya sido ejecutado
+
+
+================================================================================
+                          ARCHIVOS CREADOS
+================================================================================
+
+1. seed_detailed_data.py
+   - Datos específicos y detallados
+   - Muestra exactamente qué se está insertando
+   - Ideal para verificar relaciones FK/PK
+
+2. seed_massive_data.py
+   - 760 registros adicionales
+   - Distribuidos en los últimos 6 meses
+   - Ideal para gráficos y estadísticas
+
+3. preview_data.py
+   - Previsualiza datos SIN insertarlos
+   - Muestra ejemplos de cada tipo de dato
+   - Útil para verificar antes de insertar
+
+4. verify_data.py
+   - Verifica todos los datos insertados
+   - Muestra resumen completo
+   - Útil para confirmar que todo está bien
+
+5. SEED_DATA_README.md
+   - Documentación completa
+   - Instrucciones detalladas
+   - Troubleshooting
+
+6. DATOS_PARA_PRUEBAS.md
+   - Guía completa en español
+   - Ejemplos de datos
+   - Flujo recomendado
+
+
+================================================================================
+                          PRÓXIMOS PASOS
+================================================================================
+
+1. ✓ Ejecuta los scripts para generar datos
+2. ✓ Verifica los datos en Django Admin
+3. ✓ Prueba los endpoints de API
+4. ✓ Visualiza los gráficos en el dashboard
+5. ✓ Comienza a desarrollar el frontend
+
+
+================================================================================

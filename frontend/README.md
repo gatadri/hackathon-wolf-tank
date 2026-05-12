@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend - ERP Florería
 
-## Getting Started
+Interfaz web moderna para el sistema ERP de florería desarrollada con Next.js 16, React 19 y Tailwind CSS.
 
-First, run the development server:
+## Requisitos
 
+- Node.js 18+
+- npm o yarn
+
+## Instalación
+
+1. **Instalar dependencias**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configurar variables de entorno**
+```bash
+copy .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Editar `.env.local` con la URL de tu API backend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Ejecutar en desarrollo**
+```bash
+npm run dev
+```
 
-## Learn More
+La aplicación estará disponible en `http://localhost:3000`
 
-To learn more about Next.js, take a look at the following resources:
+## Credenciales por defecto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Email:** admin@floreria.com
+- **Password:** admin123
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Características
 
-## Deploy on Vercel
+### Autenticación
+- Login con JWT
+- Refresh token automático
+- Protección de rutas
+- Gestión de sesión persistente
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Dashboard Principal
+- KPIs en tiempo real
+- Ventas del día y mes
+- Ganancias mensuales
+- Alertas de stock bajo
+- Pedidos pendientes
+- Clientes nuevos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Módulos Implementados
+
+1. **Dashboard** - Métricas y KPIs en tiempo real
+2. **Ventas** - Listado de ventas y POS
+3. **Clientes** - CRM y gestión de clientes
+4. **Inventario** - Productos y control de stock
+5. **Pedidos** - Calendario y pedidos programados
+6. **Cupones** - Sistema de fidelización
+7. **Proveedores** - Gestión de proveedores
+8. **Reportes** - Análisis y reportes avanzados
+
+### Tecnologías
+
+- **Next.js 16** - Framework React con App Router
+- **React 19** - Biblioteca UI
+- **TypeScript** - Tipado estático
+- **Tailwind CSS 4** - Estilos utility-first
+- **Axios** - Cliente HTTP
+- **Zustand** - Gestión de estado
+- **React Hot Toast** - Notificaciones
+
+## Estructura del Proyecto
+
+```
+frontend/
+├── src/
+│   ├── app/              # Páginas (App Router)
+│   │   ├── dashboard/    # Dashboard principal
+│   │   ├── ventas/       # Módulo de ventas
+│   │   ├── clientes/     # Módulo de clientes
+│   │   ├── inventario/   # Módulo de inventario
+│   │   ├── pedidos/      # Módulo de pedidos
+│   │   ├── cupones/      # Módulo de cupones
+│   │   ├── proveedores/  # Módulo de proveedores
+│   │   ├── reportes/     # Módulo de reportes
+│   │   └── login/        # Página de login
+│   ├── components/       # Componentes reutilizables
+│   │   └── Layout.tsx    # Layout principal con sidebar
+│   ├── lib/              # Utilidades
+│   │   └── api.ts        # Cliente API con interceptors
+│   └── store/            # Estado global
+│       └── authStore.ts  # Store de autenticación
+├── public/               # Archivos estáticos
+└── package.json
+```
+
+## Scripts Disponibles
+
+```bash
+# Desarrollo
+npm run dev
+
+# Build para producción
+npm run build
+
+# Ejecutar en producción
+npm start
+
+# Linting
+npm run lint
+```
+
+## Características de UI
+
+- **Diseño Moderno** - Interfaz limpia y profesional
+- **Responsive** - Adaptable a todos los dispositivos
+- **Sidebar Colapsable** - Navegación intuitiva
+- **Gradientes** - Colores vibrantes (rosa/púrpura)
+- **Animaciones** - Transiciones suaves
+- **Notificaciones** - Toast notifications
+- **Loading States** - Indicadores de carga
+
+## Próximas Mejoras
+
+- [ ] Formularios completos para crear/editar
+- [ ] Módulo POS completo
+- [ ] Calendario interactivo
+- [ ] Gráficos con Recharts
+- [ ] Exportación de reportes (PDF/Excel)
+- [ ] Búsqueda y filtros avanzados
+- [ ] Modo oscuro
+- [ ] Notificaciones en tiempo real
+
+## Conexión con Backend
+
+El frontend se conecta al backend Django a través de la API REST. Asegúrate de que el backend esté corriendo en `http://localhost:8000` o actualiza la variable `NEXT_PUBLIC_API_URL` en `.env.local`.
