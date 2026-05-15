@@ -60,9 +60,10 @@ Arquitectura Cliente-Servidor basada en microservicios/modular.
 ```bash
 main
 develop
-feature/dev1
-feature/dev2
-feature/dev3
+feature/Diego
+feature/Yerko
+feature/Cristopher
+feature/Adriana
 ```
 
 ---
@@ -72,5 +73,5 @@ feature/dev3
 ```bash
 backend/
 frontend/
-ia/
+chatbot/
 ```
